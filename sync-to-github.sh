@@ -48,15 +48,19 @@ else
     # 添加所有变更（包括新增、修改、删除）
     echo -e "${BLUE}➕ 添加所有变更到暂存区...${NC}"
     git add -A
-    
-    # 提交变更
-    echo -e "${BLUE}💾 提交变更...${NC}"
-    if ! git commit -m "$COMMIT_MESSAGE"; then
-        echo -e "${RED}❌ 提交失败${NC}"
-        exit 1
+
+    # 提交变更（子模块内部脏文件不会产生可暂存内容，此时跳过提交）
+    if git diff --staged --quiet; then
+        echo -e "${GREEN}✅ 没有需要提交的新变更（子模块内部文件不纳入主仓库）${NC}"
+    else
+        echo -e "${BLUE}💾 提交变更...${NC}"
+        if ! git commit -m "$COMMIT_MESSAGE"; then
+            echo -e "${RED}❌ 提交失败${NC}"
+            exit 1
+        fi
+        echo -e "${GREEN}✅ 提交成功${NC}"
+        echo ""
     fi
-    echo -e "${GREEN}✅ 提交成功${NC}"
-    echo ""
 fi
 
 # 拉取远程更新（避免冲突）
