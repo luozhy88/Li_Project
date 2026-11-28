@@ -1,0 +1,16 @@
+digraph roadmap {
+ graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.35, ranksep=0.48, fontname="Noto Sans CJK SC", label="针灸治疗痉挛：文章技术路线图\n用于理解研究思路｜灰色为待完成", labelloc=t, fontsize=22];
+ node [shape=box, style="rounded,filled", color="#a3b8c8", fillcolor="#edf5fa", fontname="Noto Sans CJK SC", fontsize=13, margin="0.18,0.12"];
+ edge [color="#71899a", arrowsize=0.7];
+ a [label="研究问题\n研究集中在哪些疾病？有哪些潜在证据空白？", fillcolor="#dceefa"];
+ b [label="文献检索\nPubMed + Web of Science\n记录检索式、日期与命中数", fillcolor="#f1f2f3"];
+ c [label="合并和筛选\n去重、补全信息、逐篇筛选\n记录排除原因，形成最终样本", fillcolor="#f1f2f3"];
+ d [label="逐篇提取和分类\n疾病类型｜干预方式｜研究设计\n临床结局｜随访｜不良事件", fillcolor="#f1f2f3"];
+ e [label="文献计量\n发文趋势、合作网络\n关键词与研究主题"];
+ f [label="证据地图（重点）\n疾病 × 干预 × 研究设计\n展示研究分布和潜在空白",fillcolor="#dceefa"];
+ g [label="敏感性分析\n检索式、数据库来源\n与书目字段缺失的影响"];
+ h [label="综合解释\n结合研究关注与临床研究分布\n提出未来研究方向",fillcolor="#dceefa"];
+ i [label="解释边界：论文数量和热点不能证明疗效或研究质量",fillcolor="#fff4db",color="#e3bf73"];
+ status [label="当前进度：已有 PubMed 旧筛选数据与初步疾病—设计分析；\nWoS 数据、双库重筛及结局逐篇提取仍待完成。",fillcolor="#f1f2f3",color="#c8cccf",fontsize=11];
+ a -> b -> c -> d; d -> e; d -> f; d -> g; {rank=same; e; f; g;} e -> h; f -> h; g -> h; h -> i -> status [style=invis];
+}
